@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpieza Profunda | Detalles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="container" style="display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; background-color: #f8f6ec; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 20px 5%; /* El 5% empuja los elementos hacia adentro */">
+    
+    <!-- LADO IZQUIERDO: Clima Naranja -->
+    <div id="weather-widget" style="display: flex; align-items: center; gap: 12px; font-size: 1.05em; color: white; font-weight: bold; background: var(--accent); padding: 12px 25px; border-radius: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <span id="w-city" style="font-size: 0.9em; font-weight: bold; color: white;">📍 Detectando...</span>
+        <span id="w-icon" style="font-size: 1.2em;">⌛</span>
+        <span id="w-temp">--°C</span>
+    </div>
+
+    <!-- CENTRO PERFECTO: Nombre del Negocio -->
+    <div style="position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;">
+    
+    <a href="index.html" style="font-size: 1.3em; font-weight: bold; text-decoration: none; letter-spacing: 1.5px; color: #2C3E50; transition: opacity 0.3s ease;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
+        AUTOCARE GRANADA
+    </a>
+
+    <div id="status-badge-nav" style="margin-top: 4px; padding: 3px 10px; border-radius: 12px; font-size: 0.7em; font-weight: bold; background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9;">
+        ⏳ Verificando...
+    </div>
+
+</div>
+
+    <!-- LADO DERECHO: Menú Desplegable y Botón -->
+    <div style="display: flex; align-items: center; gap: 20px;">
+        
+        <!-- Contenedor del Dropdown -->
+        <div class="dropdown">
+            <a href="javascript:void(0)" style="text-decoration: none; color: #2C3E50; font-weight: bold; cursor: pointer;">SERVICIOS ▾</a>
+            
+            <div class="dropdown-content">
+    <a href="servicio-basico.html">🫧 Limpieza Básica</a>
+    <a href="servicio-profundo.html">✨ Limpieza Profunda</a>
+    <a href="servicio-llantas.html">🛞 Cambio de Llantas</a>
+</div>
+        </div>
+
+        <div id="reloj-vivo" style="font-size: 1.1em; font-weight: bold; color: #2C3E50; background-color: white; padding: 8px 15px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #e0e0e0; min-width: 100px; text-align: center;">
+    --:--
+</div>
+
+</nav>
+
+    <div class="container">
+        <!-- AQUÍ PEGAS EL BOTÓN DE RETROCESO -->
+        <a href="javascript:history.back()" class="btn-back">⬅ Volver</a>
+
+        <div class="detail-header">
+            <div style="flex: 1;">
+                <h1 style="color: var(--primary);">Limpieza Profunda y Detallado</h1>
+                <p>Este servicio está diseñado para vehículos que enfrentan el calor de Granada. Limpiamos cada rincón para que tu cabina se sienta como nueva.</p>
+                
+                <div class="info-box">
+                    <h3>⏱️ Tiempo Estimado</h3>
+                    <p><strong>1 a 2 horas</strong>. Perfecto para camionetas tipo Prado o Hilux que requieren atención en tapicería y motor.</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">Productos que utilizamos:</h3>
+                <ul>
+                    <li>Cera de Carnauba (Protección contra el sol)</li>
+                    <li>Limpiador de vapor para desinfección</li>
+                    <li>Abrillantadores no grasosos para el tablero</li>
+</ul>
+    
+    <div style="margin: 25px 0; font-size: 1.3em; display: flex; align-items: center; gap: 10px;">
+        <strong>Precio:</strong> 
+        <span style="color: #ff5722; font-weight: bold; font-size: 1.3em;">C$ 550</span>
+    </div>
+
+    <a href="reserva.html" class="btn">Reservar</a>
+            </div>
+            <div style="flex: 1;">
+                <img src="img/profunda.png" style="width: 100%; border-radius: 20px;">
+            </div>
+        </div>
+    </div>
+<!-- Script del Clima en tiempo real (Con versión Nocturna y adaptado a Granada) -->
+    <script>
+    async function cargarClima() {
+        try {
+            // Valores por defecto (Granada, Nicaragua)
+            let lat = 11.9298;
+            let lon = -85.9560;
+            let ciudad = "Granada";
+
+            try {
+                // PASO 1: Detectar ubicación por IP
+                const respuestaUbicacion = await fetch('https://get.geojs.io/v1/ip/geo.json');
+                const datosUbicacion = await respuestaUbicacion.json();
+                
+                lat = datosUbicacion.latitude;
+                lon = datosUbicacion.longitude;
+                // Guardamos el nombre de la ciudad (si no existe, ponemos Granada)
+                ciudad = datosUbicacion.city || "Granada"; 
+            } catch (err) {
+                console.log("Usando ubicación por defecto");
+            }
+
+            // PASO 2: Obtener Clima
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+            const respuestaClima = await fetch(url);
+            const datosClima = await respuestaClima.json();
+            
+            const temp = Math.round(datosClima.current_weather.temperature);
+            const code = datosClima.current_weather.weathercode;
+            const esDeDia = datosClima.current_weather.is_day;
+            
+            // Lógica de iconos
+            let icono = esDeDia ? '☀️' : '🌙';
+            if (code >= 1 && code <= 3) icono = esDeDia ? '⛅' : '☁️';
+            if (code >= 45 && code <= 48) icono = '☁️';
+            if (code >= 51 && code <= 67) icono = '🌧️';
+            if (code >= 95 && code <= 99) icono = '⛈️';
+
+            // PASO 3: Mostrar todo en la pantalla
+            document.getElementById('w-city').innerText = "📍 " + ciudad;
+            document.getElementById('w-icon').innerText = icono;
+            document.getElementById('w-temp').innerText = temp + '°C';
+
+        } catch (error) {
+            console.log("Error general", error);
+            document.getElementById('w-city').innerText = "📍 Granada";
+            document.getElementById('w-temp').innerText = "N/A";
+        }
+    }
+    cargarClima();
+</script>
+<footer>
+        <div class="container footer-content">
+            
+    <div class="footer-info">
+        <h3>AUTOCARE GRANADA</h3>
+        <p>📍 Calle La Calzada, Granada, Nicaragua</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 15px; align-items: flex-start; margin-top: 20px;">
+            <a href="tel:+50587708520" class="btn" style="padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: bold; background-color: var(--white); color: var(--primary); white-space: nowrap; display: inline-block;">
+                📞 +505 8770 8520
+            </a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Calle+La+Calzada,+Granada,+Nicaragua" target="_blank" class="btn" style="padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: bold; background-color: var(--white); color: var(--primary); white-space: nowrap; display: inline-block;">
+                🚗 Iniciar Ruta
+            </a>
+        </div>
+    </div>
+
+    <div style="color: #ecf0f1; font-size: 0.95em; margin: 0 50px; flex: 1; max-width: 350px; display: flex; flex-direction: column;">
+    <h3 style="color: white; font-size: 1.1em; margin-bottom: 15px; letter-spacing: 1px;">HORARIOS DE ATENCIÓN</h3>
+    
+    <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; margin-bottom: 25px;">
+        <li style="display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; margin-bottom: 5px;">
+            <span>Lunes - Viernes</span>
+            <strong>8:00 AM - 5:00 PM</strong>
+        </li>
+        <li style="display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; margin-bottom: 5px;">
+            <span>Sábados</span>
+            <strong>8:00 AM - 4:00 PM</strong>
+        </li>
+        <li style="display: flex; justify-content: space-between; gap: 20px;">
+            <span>Domingos</span>
+            <strong style="color: #e74c3c;">Cerrado</strong>
+        </li>
+    </ul>
+
+    <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="color: #9ca3af; font-size: 0.85em; font-weight: bold;">TEMA</span>
+            <label class="theme-switch" for="checkbox-tema">
+                <input type="checkbox" id="checkbox-tema" />
+                <div class="slider-tema">
+                    <span class="icon-moon">🌙</span>
+                    <span class="icon-sun">☀️</span>
+                </div>
+            </label>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <a href="https://www.facebook.com/carloestradaxd/" target="_blank" style="color: white; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background-color: rgba(255,255,255,0.1); text-decoration: none; transition: 0.3s;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://www.instagram.com/carlos._.estradaa/" target="_blank" style="color: white; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background-color: rgba(255,255,255,0.1); text-decoration: none; transition: 0.3s;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+    <div class="footer-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15609.61066060155!2d-85.96280456184511!3d11.932596489433604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f7405be1b54c86d%3A0x6e2612a2082f42a1!2sCalle%20La%20Calzada%2C%20Granada!5e0!3m2!1ses!2sni!4v1714850000000!5m2!1ses!2sni" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    
+</div>
+        
+        <!-- Derechos reservados -->
+        <div class="footer-bottom">
+            &copy; 2026 Autocare Granada. Todos los derechos reservados.
+        </div>
+    </footer>
+<script>
+    function actualizarReloj() {
+        // Configuramos el reloj para que SIEMPRE use la zona horaria de Nicaragua
+        const opciones = {
+            timeZone: 'America/Managua', 
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+        };
+
+        // JavaScript hace la magia de calcular la hora exacta en Nicaragua
+        const horaExacta = new Intl.DateTimeFormat('es-NI', opciones).format(new Date());
+
+        // Mostrarlo en la pantalla
+        const relojElemento = document.getElementById('reloj-vivo');
+        if (relojElemento) {
+            // Convertimos a mayúsculas para que se vea más limpio (AM/PM)
+            relojElemento.innerText = horaExacta.toUpperCase(); 
+        }
+    }
+
+    // Arrancar el reloj inmediatamente
+    actualizarReloj();
+    
+    // Hacer que avance cada segundo
+    setInterval(actualizarReloj, 1000);
+</script>
+<script>
+    function actualizarSistemaNav() {
+        // 1. OBTENER HORA EXACTA DE NICARAGUA
+        const fechaNI = new Date(new Date().toLocaleString("en-US", {timeZone: "America/Managua"}));
+        
+        // --- PARTE A: EL RELOJ (Derecha) ---
+        const opcionesReloj = { hour: 'numeric', minute: '2-digit', hour12: true };
+        const horaTexto = new Intl.DateTimeFormat('es-NI', opcionesReloj).format(fechaNI);
+        const relojDiv = document.getElementById('reloj-vivo');
+        if (relojDiv) { 
+            relojDiv.innerText = horaTexto.toUpperCase(); 
+        }
+
+        // --- PARTE B: EL LETRERO (Centro) ---
+        const mes = String(fechaNI.getMonth() + 1).padStart(2, '0');
+        const diaMes = String(fechaNI.getDate()).padStart(2, '0');
+        const fechaHoy = mes + "-" + diaMes;
+
+        // 🚨 LISTA VIP DE FERIADOS (Formato: Mes-Día)
+        const feriadosNicaragua = [
+            "01-01", // Año Nuevo
+            "01-18", // Reconocimiento al legado mundial de Rubén Darío
+            "02-02", // Dia Nacional de la Reconciliacion y la Paz
+            "02-21", // Homenaje al General Agusto C. Sandino
+            "05-01", // Día del Trabajador
+            "05-30", // Dia de las Madres
+            "07-19", // Revolución
+            "09-14", // Batalla de San Jacinto
+            "09-15", // Independencia
+            "12-08", // La Purísima
+            "12-25"  // Navidad
+        ];
+        
+        const esFeriado = feriadosNicaragua.includes(fechaHoy);
+
+        const diaSemana = fechaNI.getDay(); // 0=Domingo, 1 a 5=Lunes-Viernes, 6=Sábado
+        const horaActual = fechaNI.getHours(); // Formato 24h
+        
+        let abierto = false;
+        
+        // Lunes a Viernes (8am a 5pm) y Sábados (8am a 4pm)
+        if (!esFeriado) {
+            if (diaSemana >= 1 && diaSemana <= 5 && horaActual >= 8 && horaActual < 17) {
+                abierto = true;
+            } else if (diaSemana === 6 && horaActual >= 8 && horaActual < 16) {
+                abierto = true;
+            }
+        }
+
+        const badge = document.getElementById('status-badge-nav');
+        if (badge) {
+            if (esFeriado) {
+                badge.innerHTML = "🔴 CERRADO (FERIADO)";
+                badge.style.backgroundColor = "#ffebee"; 
+                badge.style.color = "#c62828"; 
+                badge.style.border = "1px solid #ffcdd2";
+            } else if (abierto) {
+                badge.innerHTML = "🟢 ABIERTO AHORA";
+                badge.style.backgroundColor = "#e8f5e9"; 
+                badge.style.color = "#2e7d32"; 
+                badge.style.border = "1px solid #c8e6c9";
+            } else {
+                badge.innerHTML = "🔴 CERRADO AHORA";
+                badge.style.backgroundColor = "#ffebee"; 
+                badge.style.color = "#c62828"; 
+                badge.style.border = "1px solid #ffcdd2";
+            }
+        }
+    }
+
+    // Ejecutar al cargar y actualizar cada 1 segundo (1000 ms) para que el reloj avance
+    actualizarSistemaNav();
+    setInterval(actualizarSistemaNav, 1000);
+</script>
+<script>
+    // Seleccionamos el interruptor
+    const toggleSwitch = document.getElementById('checkbox-tema');
+    const cuerpoActual = document.body;
+
+    // OPCIÓN 3: Función para detectar preferencia del sistema o memoria guardada
+    function configurarTemaInicial() {
+        const temaGuardado = localStorage.getItem('tema');
+        
+        if (temaGuardado) {
+            // Si ya nos visitó antes, respetamos lo que guardó
+            if (temaGuardado === 'oscuro') {
+                cuerpoActual.classList.add('dark-mode');
+                if (toggleSwitch) toggleSwitch.checked = false; // Luna activa
+            } else {
+                cuerpoActual.classList.remove('dark-mode');
+                if (toggleSwitch) toggleSwitch.checked = true; // Sol activo
+            }
+        } else {
+            // Si es su primera vez, detectamos su celular/PC automáticamente
+            const prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (prefiereOscuro) {
+                cuerpoActual.classList.add('dark-mode');
+                if (toggleSwitch) toggleSwitch.checked = false;
+            } else {
+                if (toggleSwitch) toggleSwitch.checked = true;
+            }
+        }
+    }
+
+    // Función que se dispara cuando le das clic al interruptor
+    function cambiarTema(evento) {
+        if (!evento.target.checked) {
+            cuerpoActual.classList.add('dark-mode');
+            localStorage.setItem('tema', 'oscuro'); // Guardamos en memoria
+        } else {
+            cuerpoActual.classList.remove('dark-mode');
+            localStorage.setItem('tema', 'claro'); // Guardamos en memoria
+        }
+    }
+
+    // Arrancamos el motor
+    configurarTemaInicial();
+    
+    // Solo agregamos el evento si el interruptor existe en la página
+    if (toggleSwitch) {
+        toggleSwitch.addEventListener('change', cambiarTema);
+    }
+
+    // =======================================================
+    // EL TRUCO MÁGICO PARA EL BOTÓN DE VOLVER (Caché del navegador)
+    // =======================================================
+    window.addEventListener('pageshow', function() {
+        // Obligamos a la página a revisar cómo está el tema 
+        // cada vez que aparece en pantalla, sin importar de dónde venga.
+        configurarTemaInicial();
+    });
+</script>
+</body>
+</html>

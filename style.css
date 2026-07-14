@@ -1,0 +1,1030 @@
+/* style.css */
+:root {
+    --primary: #2C423F; /* Verde trópico profundo y elegante */
+    --accent: #D96236;  /* Naranja terracota cálido y vibrante */
+    --bg: #F0EAD6;      /* Color arena cálida (adiós al fondo casi blanco) */
+    --white: #FAF6EB;   /* Blanco hueso/crema para el menú y las tarjetas */
+    --text: #4A3F35;    /* Marrón oscuro muy suave para el texto, en lugar de gris */
+}
+
+body { 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+    margin: 0; 
+    background-color: var(--bg); 
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container { width: 90%; max-width: 1100px; margin: auto; }
+
+/* Navegación */
+nav.container { 
+    width: 100%; 
+    max-width: 100%; /* Forzamos a que el fondo blanco cruce toda la pantalla */
+    background: var(--white); 
+    padding: 20px 8%; /* Añadimos mucho más margen a los lados (8%) */
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra más suave y moderna */
+    position: sticky; top: 0; z-index: 1000;
+    box-sizing: border-box; /* Evita que el margen rompa el ancho */
+}
+
+/* Estilo para los enlaces del menú derecho */
+nav div a { 
+    text-decoration: none; 
+    color: var(--primary); 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    font-size: 0.9em;
+    transition: color 0.3s ease;
+}
+nav div a:hover { color: var(--accent); }
+
+/* Estilo Premium exclusivo para el Logo (El nombre a la izquierda) */
+nav > a:first-child { 
+    text-decoration: none; /* ESTA ES LA LÍNEA QUE QUITA EL SUBRAYADO */
+    font-size: 1.8em !important; 
+    font-weight: 900; /* Letra más gruesa y sólida */
+    letter-spacing: 2px; /* Más separación entre letras */
+    color: var(--primary);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.08); /* Sombra muy sutil para dar volumen */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Agregamos un detalle visual al logo directamente desde el código */
+nav > a:first-child::before {
+    content: '✨'; /* Le da un toque de brillo sutil */
+    font-size: 0.8em;
+}
+
+/* Protegemos el diseño del botón de reserva en el menú */
+nav div a.btn {
+    color: white !important;
+}
+nav div a.btn:hover {
+    background-color: #c55a20; /* Un naranja un poco más oscuro al pasar el mouse */
+    color: white !important;
+    transform: translateY(-2px); /* Pequeño salto al pasar el mouse */
+}
+
+/* Hero Section */
+.hero { 
+    padding: 100px 0; 
+    text-align: center; 
+    background: linear-gradient(rgba(26, 60, 64, 0.8), rgba(26, 60, 64, 0.8)), url('img/inicio.png');
+    background-size: cover; background-position: center; color: var(--white);
+}
+.hero h1 { font-size: 3.5em; margin: 0; }
+
+/* Grid de Servicios */
+.services-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+    padding: 50px 0; 
+}
+.service-card { 
+    background: var(--white); 
+    padding: 0; 
+    border-radius: 15px; 
+    overflow: hidden; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+.service-card:hover { transform: translateY(-10px); }
+.service-card img { width: 100%; height: 200px; object-fit: cover; }
+.card-content { padding: 25px; }
+.card-content h3 { color: var(--primary); margin-top: 0; }
+
+/* Botones */
+.btn { 
+    display: inline-block; 
+    background: var(--accent); 
+    color: white; 
+    padding: 12px 25px; 
+    text-decoration: none; 
+    border-radius: 50px; 
+    font-weight: bold; 
+    border: none;
+    cursor: pointer;
+}
+
+/* Detalles de Servicio */
+.detail-header { padding: 60px 0; display: flex; gap: 50px; align-items: center; }
+.info-box { background: #eef5f5; padding: 20px; border-radius: 10px; border-left: 5px solid var(--primary); }
+
+/* Formulario de Pago */
+.payment-card { 
+    background: var(--white); 
+    max-width: 500px; 
+    margin: 40px auto; 
+    padding: 40px; 
+    border-radius: 20px; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+}
+/* Estilos uniformes para formularios */
+input, select { 
+    width: 100%; 
+    box-sizing: border-box; 
+    padding: 12px 15px; /* Añadimos 15px a los lados para que la flecha y el texto respiren */
+    margin: 10px 0 20px 0; 
+    border: 1px solid #ccc; 
+    border-radius: 8px; 
+    font-family: inherit;
+    font-size: 1em;
+    background-color: #ffffff; /* Forzamos un blanco puro y brillante */
+    color: var(--text);
+    outline: none; /* Quitamos el borde negro feo que pone el navegador por defecto */
+    transition: all 0.3s ease; /* Animación suave */
+}
+/* Magia para separar la flecha de los selectores */
+select {
+    appearance: none; /* Apaga la flecha predeterminada del navegador */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    /* Dibujamos nuestra propia flecha elegante y le damos su espacio */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3F35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center; /* Aquí la empujamos 15px lejos del borde */
+    background-size: 16px;
+    padding-right: 40px; /* Evita que el texto largo choque con la flecha */
+}
+
+/* Efecto al hacer clic en un cuadro de texto o selección */
+input:focus, select:focus {
+    border-color: var(--primary); /* El borde cambia a tu verde oscuro elegante */
+    box-shadow: 0 0 8px rgba(44, 66, 63, 0.2); /* Un resplandor suave alrededor */
+}
+/* --- Nuevo Footer con Mapa --- */
+footer { 
+    background: var(--primary); 
+    color: white; 
+    padding: 50px 0 20px 0; /* Más espacio arriba */
+    margin-top: 50px; 
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap; /* Para que se adapte a celulares */
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-info h3 {
+    margin-top: 0;
+    color: var(--white);
+    letter-spacing: 1px;
+}
+
+.footer-info p {
+    margin: 10px 0;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Contenedor del mapa para redondear las esquinas */
+.footer-map {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    border: 3px solid rgba(255,255,255,0.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85em;
+    opacity: 0.6;
+}
+
+/* Botón de Retroceso */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    margin: 20px 0 0 0; /* Añade espacio arriba */
+    padding: 10px 15px;
+    background: #eef5f5; /* Un fondo muy suave */
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+.btn-back:hover {
+    background: #d4e5e5; /* Se oscurece un poco al pasar el mouse */
+    color: var(--primary);
+}
+
+/* Estilos del menú desplegable (Versión Premium) */
+.dropdown { position: relative; display: inline-block; padding: 10px 0; }
+.dropdown-content { 
+    display: none; 
+    position: absolute; 
+    background-color: var(--white, #ffffff); 
+    min-width: 190px; /* Lo hicimos más angosto (antes 220) */
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.12); /* Sombra más difuminada y elegante */
+    border-radius: 12px; /* Bordes más redondos */
+    top: 100%; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    z-index: 100; 
+    overflow: hidden; 
+    border: 1px solid #f0f0f0; /* Un borde súper sutil */
+}
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content a { 
+    color: var(--text, #2C3E50); 
+    padding: 10px 18px; /* Menos espacio vertical, más horizontal */
+    text-decoration: none; 
+    display: flex; /* Para alinear íconos con el texto */
+    align-items: center;
+    gap: 8px; /* Separación del ícono */
+    border-bottom: 1px solid #f6f6f6; 
+    transition: all 0.3s ease; /* Transición suave */
+    font-weight: 500; 
+    font-size: 0.9em; 
+}
+.dropdown-content a:last-child { border-bottom: none; }
+.dropdown-content a:hover { 
+    background-color: #fff4ed; /* Un fondo naranja casi blanco muy elegante */
+    color: var(--accent, #d35400); 
+    padding-left: 24px; /* EL TRUCO: Se desliza a la derecha al pasar el mouse */
+}
+/* =========================================
+   DISEÑO DEL INTERRUPTOR (TIPO PASTILLA)
+========================================= */
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 76px;
+    height: 34px;
+}
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider-tema {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #1a1c29; /* Color oscuro del botón */
+    transition: .4s;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+.icon-moon, .icon-sun {
+    font-size: 14px;
+    z-index: 2;
+    transition: 0.3s;
+}
+/* El circulito morado que se mueve */
+.slider-tema:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 36px; /* Más ancho para cubrir el icono */
+    left: 4px;
+    bottom: 4px;
+    background-color: #7f7bfa; /* Tu color morado exacto */
+    transition: .4s;
+    border-radius: 20px;
+    z-index: 1;
+}
+
+/* Cuando se activa el switch (Modo Claro) */
+input:checked + .slider-tema:before {
+    transform: translateX(32px);
+    background-color: #4b5563; /* Gris oscuro para el sol */
+}
+
+/* =========================================
+   LA MAGIA DEL MODO OSCURO
+   Solo afecta al body y tarjetas, NO al footer
+========================================= */
+body.dark-mode {
+    background-color: #121212; /* Fondo principal oscuro */
+    color: #e5e7eb; /* Texto claro */
+}
+
+/* Oscurecer las tarjetas de los vehículos */
+body.dark-mode .card, 
+body.dark-mode .tarjeta-servicio {
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    color: #e5e7eb;
+}
+
+/* Oscurecer la barra de navegación superior sin dañar los widgets */
+body.dark-mode nav.container {
+    background-color: #1e1e1e !important;
+    border-bottom: 1px solid #333;
+}
+body.dark-mode nav a {
+    color: #e5e7eb !important;
+}
+/* =========================================
+   REGLAS DE VISIBILIDAD PARA MODO OSCURO
+========================================= */
+
+/* 1. El título principal "Servicios" (y otros h2/h3) */
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3:not(footer h3) {
+    color: #ffffff !important;
+}
+
+/* 2. Las Tarjetas de Servicios (Fondo oscuro para que se vea el texto blanco) */
+body.dark-mode .card, 
+body.dark-mode .tarjeta-servicio, 
+body.dark-mode .service-card {
+    background-color: #1e1e1e !important; /* Gris muy oscuro */
+    border: 1px solid #333; /* Un borde sutil para que no se pierdan */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+}
+
+/* 3. El texto dentro de las tarjetas */
+body.dark-mode .card h3, 
+body.dark-mode .card p, 
+body.dark-mode .tarjeta-servicio h3, 
+body.dark-mode .tarjeta-servicio p {
+    color: #e5e7eb !important; /* Gris claro casi blanco */
+}
+
+/* 4. El fondo de toda la sección de servicios (si tiene un color crema de fondo) */
+body.dark-mode section, 
+body.dark-mode .container-fluid {
+    background-color: #121212 !important;
+}
+
+/* 5. Los precios o textos resaltados en naranja (si los tienes) */
+body.dark-mode .precio, 
+body.dark-mode .text-highlight {
+    color: #ff8c5a !important; /* Un naranja un poco más brillante para que resalte */
+}
+/* Oscurecer la cajita de Tiempo Estimado */
+body.dark-mode .info-box {
+    background-color: #1e1e1e !important; /* Gris oscuro elegante */
+    border: 1px solid #333 !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important; /* Le da un efecto 3D sutil */
+}
+
+body.dark-mode .info-box p,
+body.dark-mode .info-box h3,
+body.dark-mode .info-box strong {
+    color: #e5e7eb !important; /* Letras claras para que resalten perfectamente */
+}
+/* =========================================
+   OSCURECER EL MENÚ DESPLEGABLE (SERVICIOS)
+========================================= */
+body.dark-mode .dropdown-content,
+body.dark-mode .submenu,
+body.dark-mode .dropdown-menu {
+    background-color: #1e1e1e !important; /* Fondo oscuro elegante */
+    border: 1px solid #333 !important;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.7) !important; /* Sombra más pronunciada */
+}
+
+/* El texto de las opciones y quitar bordes heredados */
+body.dark-mode .dropdown-content a,
+body.dark-mode .submenu a,
+body.dark-mode .dropdown-menu a {
+    color: #e5e7eb !important; 
+    border: none !important; /* <--- ESTA ES LA MAGIA PARA BORRAR LAS LÍNEAS */
+    border-bottom: none !important; 
+}
+
+/* El efecto al pasar el ratón por encima (Hover) */
+body.dark-mode .dropdown-content a:hover,
+body.dark-mode .submenu a:hover,
+body.dark-mode .dropdown-menu a:hover {
+    background-color: #333333 !important; /* Un gris un poco más claro al hacer hover */
+    color: #ffffff !important;
+}
+/* =========================================
+   MODO OSCURO PARA LA PÁGINA DE RESERVAS
+========================================= */
+
+/* 1. Oscurecer el fondo del formulario y la factura */
+body.dark-mode #seccion-formulario,
+body.dark-mode #seccion-factura,
+body.dark-mode .formulario-contenedor {
+    background-color: #1e1e1e !important;
+    border: 1px solid #333 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+    color: #e5e7eb !important;
+}
+
+/* 2. Oscurecer las cajitas donde el cliente escribe (Inputs y Selects) */
+body.dark-mode input[type="text"],
+body.dark-mode input[type="tel"],
+body.dark-mode input[type="datetime-local"], /* Para el calendario nativo si se usa */
+body.dark-mode select,
+body.dark-mode .flatpickr-input {
+    background-color: #2d3748 !important; /* Un gris azulado para que se note dónde escribir */
+    color: #ffffff !important;
+    border: 1px solid #4a5568 !important;
+}
+
+/* Cambiar el color de los textos indicativos (Placeholder) */
+body.dark-mode input::placeholder {
+    color: #a0aec0 !important;
+}
+
+/* 3. Asegurar que los textos de la factura se lean bien */
+body.dark-mode #seccion-factura p,
+body.dark-mode #seccion-factura span,
+body.dark-mode #seccion-factura strong {
+    color: #e5e7eb !important;
+}
+
+/* Si tu factura tiene algún fondo blanco específico, lo volvemos transparente o gris */
+body.dark-mode .ticket,
+body.dark-mode .factura-caja {
+    background-color: transparent !important;
+}
+/* =========================================
+   CALENDARIO FLOTANTE EN MODO OSCURO
+========================================= */
+
+/* Magia para que el navegador sepa que estamos en tema oscuro (ayuda a barras de desplazamiento y extras) */
+body.dark-mode {
+    color-scheme: dark;
+}
+
+/* Oscurecer el fondo del calendario */
+body.dark-mode .flatpickr-calendar {
+    background: #1e1e1e !important;
+    border: 1px solid #333 !important;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.7) !important;
+}
+
+/* Letras blancas para todo el calendario */
+body.dark-mode .flatpickr-calendar *,
+body.dark-mode .flatpickr-current-month .flatpickr-monthDropdown-months {
+    color: #e5e7eb !important;
+    background: transparent !important;
+}
+
+/* Efecto al pasar el ratón por los días */
+body.dark-mode .flatpickr-day:hover,
+body.dark-mode .flatpickr-day:focus {
+    background: #333333 !important;
+    border-color: #333333 !important;
+}
+
+/* El día seleccionado (¡Con tu color morado!) */
+body.dark-mode .flatpickr-day.selected {
+    background: #7f7bfa !important; 
+    border-color: #7f7bfa !important;
+    color: #ffffff !important;
+}
+
+/* La sección de la hora en la parte de abajo */
+body.dark-mode .flatpickr-time {
+    border-top: 1px solid #333 !important;
+}
+body.dark-mode .flatpickr-time input:hover, 
+body.dark-mode .flatpickr-time .flatpickr-am-pm:hover {
+    background: #333333 !important;
+}
+/* =========================================
+   RETOQUE FINAL: Total a Pagar en Factura (Corregido)
+========================================= */
+
+/* Obligamos a TODO el cuadro del total a brillar en verde clarito (texto y número) */
+body.dark-mode .invoice-total {
+    color: #4ade80 !important; 
+}
+
+/* Vencemos el color gris oscuro (#666) que está escrito directo en tu HTML */
+body.dark-mode #seccion-factura div[style*="#666"],
+body.dark-mode .invoice-header p[style*="#666"] {
+    color: #a0aec0 !important; 
+}
+/* =========================================
+   EFECTO RESPLANDOR PARA "CONFIRMAR HORA" (CORREGIDO)
+========================================= */
+
+/* 1. Preparación general (Quitamos bordes azules y dejamos base limpia) */
+.flatpickr-confirm {
+    border: none !important; /* Matamos cualquier borde intruso */
+    outline: none !important; /* Matamos la línea azul del navegador */
+    border-top: 1px solid #cbd5e1 !important; /* Solo línea arriba (Gris suave) */
+    padding: 12px !important;
+    margin-top: 5px !important;
+    transition: all 0.3s ease !important; 
+    border-radius: 8px !important; 
+    cursor: pointer !important;
+    text-align: center !important;
+}
+
+/* 2. Línea de arriba en Modo Oscuro (Gris oscuro) */
+body.dark-mode .flatpickr-confirm {
+    border-top: 1px solid #4a5568 !important;
+}
+
+/* 3. Resplandor en Modo Claro (Suave) */
+.flatpickr-confirm:hover {
+    color: #ff5722 !important; 
+    box-shadow: inset 0 0 10px rgba(255, 87, 34, 0.2), 0 0 12px rgba(255, 87, 34, 0.3) !important;
+    border-top: 1px solid #ff5722 !important; 
+}
+
+/* 4. Resplandor en Modo Oscuro (¡MÁS POTENTE!) */
+body.dark-mode .flatpickr-confirm:hover {
+    color: #ff5722 !important; 
+    /* Subimos la opacidad y el tamaño para que brille con fuerza en la oscuridad */
+    box-shadow: inset 0 0 12px rgba(255, 87, 34, 0.4), 0 0 18px rgba(255, 87, 34, 0.7) !important;
+    border-top: 1px solid #ff5722 !important; 
+}
+/* =========================================
+   ANIMACIONES PARA LOS BOTONES PRINCIPALES
+========================================= */
+
+/* 1. Efecto de levitación y resplandor para todos los botones principales (como Reservar o Generar Ticket) */
+.btn:hover {
+    /* Asumiendo que tu botón principal es naranja */
+    box-shadow: 0 0 15px rgba(255, 87, 34, 0.5) !important; 
+    transform: translateY(-2px) !important; /* Hace que el botón "salte" un poquito hacia arriba */
+    transition: all 0.3s ease !important;
+}
+
+/* 2. Efecto NEÓN VERDE exclusivo para el botón de WhatsApp */
+.btn-ws {
+    transition: all 0.3s ease !important;
+}
+
+.btn-ws:hover {
+    background-color: #20b858 !important; /* Un verde un poco más brillante */
+    box-shadow: 0 0 15px rgba(37, 211, 102, 0.6), 0 0 25px rgba(37, 211, 102, 0.4) !important; /* Brillo doble verde */
+    transform: translateY(-2px) !important;
+}
+
+/* Opcional: Un brillo suave azul/gris para el botón de Imprimir PDF para que no se quede atrás */
+.btn-print:hover {
+    box-shadow: 0 0 15px rgba(160, 174, 192, 0.5) !important;
+    transform: translateY(-2px) !important;
+    transition: all 0.3s ease !important;
+}
+/* =========================================
+   MODO CLARO (Día)
+   ========================================= */
+.caja-promo {
+    background-color: #fdfbf7;
+}
+
+/* Aquí recuperamos los colores elegantes que borre del HTML */
+.caja-promo h3 {
+    color: #1a3636;
+}
+.caja-promo p {
+    color: #4a5568;
+}
+
+/* =========================================
+   MODO OSCURO (Noche)
+   ========================================= */
+body.dark-mode .caja-promo {
+    background-color: #1e1e1e !important;
+}
+
+/* Aquí forzamos a que sean blancos en la noche */
+body.dark-mode .caja-promo h3,
+body.dark-mode .caja-promo p {
+    color: #ffffff !important;
+}
+/* 1. Preparamos la caja para que el movimiento sea suave */
+.caja-promo {
+    border-radius: 15px; /* Asegura los bordes redondos de la tarjeta */
+    overflow: hidden;    /* ✂️ Corta las esquinas cuadradas de la imagen */
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    cursor: pointer; /* Para que salga la manito al pasar el ratón */
+}
+/* 2. El efecto de elevación (Hover) */
+.caja-promo:hover {
+    transform: translateY(-8px) !important; /* Se eleva un poquito */
+    box-shadow: 0 12px 20px rgba(0,0,0,0.2) !important; /* La sombra crece */
+}
+/* 3. Efecto táctil (Pulsación/Zoom) - Optimizado para móviles */
+.caja-promo {
+    -webkit-tap-highlight-color: transparent; /* Quita el cuadro azul feo al tocar en celulares */
+}
+
+.caja-promo:active {
+    transform: scale(0.92) !important; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important; 
+    transition: transform 0.15s ease !important; /* Un poco más rápido para ganarle al modal */
+}
+.modal-preview {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px); /* Desenfoque estilo iOS/Instagram */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content-wrapper {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 25px; /* Bordes muy redondeados */
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    /* Animación de surgimiento */
+    animation: instagramPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-height: 90vh; /* Máximo el 90% del alto de la pantalla */
+    overflow-y: auto; /* Si sobra contenido, crea un scroll interno */
+}
+
+/* Modo oscuro para la tarjeta si el body tiene la clase */
+body.dark-mode .modal-content-wrapper {
+    background: #1e1e1e;
+    color: white;
+}
+
+.close-x {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 24px; cursor: pointer; color: #999;
+}
+
+#preview-img {
+width: auto;
+    max-width: 100%;
+    max-height: 220px; /* Esto es clave para que la botella se encoja */
+    object-fit: contain; 
+    margin: 0 auto 20px auto;
+    display: block;
+}
+
+.preview-price {
+    color: #ff4500; /* Naranja rojizo del precio */
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.preview-status {
+    color: #28a745;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.btn-whatsapp-preview {
+    display: block;
+    background: #25d366;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+/* 1. Preparamos el botón de WhatsApp (CON EL NOMBRE EXACTO) */
+.btn-whatsapp-preview {
+    display: inline-block !important; /* Permite que el botón se mueva */
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* 2. Efecto al pasar el ratón (Se levanta y resplandece en verde) */
+.btn-whatsapp-preview:hover {
+    transform: translateY(-5px) !important; 
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.5) !important; 
+}
+
+/* 3. Efecto al hacer clic o tocar (Se hunde) */
+.btn-whatsapp-preview:active {
+    transform: scale(0.95) !important; 
+    box-shadow: 0 2px 5px rgba(37, 211, 102, 0.2) !important; 
+    transition: transform 0.1s ease !important; 
+}
+
+/* =========================================
+   ADAPTACION RESPONSIVE PARA CELULARES
+========================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+img, iframe {
+    max-width: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+@media (max-width: 820px) {
+    .container {
+        width: min(92%, 1100px);
+    }
+
+    nav.container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        padding: 14px 4% !important;
+    }
+
+    nav.container > div {
+        max-width: 100%;
+    }
+
+    nav.container > div:nth-of-type(1) {
+        order: 2;
+        width: 100%;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        gap: 8px !important;
+        padding: 10px 14px !important;
+        border-radius: 18px !important;
+        font-size: 0.95em !important;
+        text-align: center;
+    }
+
+    nav.container > div:nth-of-type(2) {
+        order: 1;
+        position: static !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100%;
+        text-align: center;
+    }
+
+    nav.container > div:nth-of-type(2) > a {
+        font-size: 1.05em !important;
+        letter-spacing: 1px !important;
+        line-height: 1.25;
+        white-space: normal;
+    }
+
+    nav.container > div:nth-of-type(3) {
+        order: 3;
+        width: 100%;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        gap: 10px !important;
+    }
+
+    #status-badge-nav {
+        display: inline-block;
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    #weather-widget span {
+        line-height: 1.2;
+    }
+
+    #reloj-vivo {
+        min-width: auto !important;
+        font-size: 0.95em !important;
+        padding: 8px 12px !important;
+    }
+
+    nav .btn {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+    }
+
+    .dropdown {
+        padding: 0;
+    }
+
+    .dropdown-content {
+        min-width: 220px;
+        max-width: calc(100vw - 32px);
+    }
+
+    header,
+    .hero {
+        padding: 70px 18px !important;
+    }
+
+    .hero h1,
+    header h1 {
+        font-size: 2.1em !important;
+        line-height: 1.15;
+    }
+
+    .hero p,
+    header p {
+        font-size: 1em !important;
+    }
+
+    .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding: 32px 0;
+    }
+
+    .service-card img {
+        height: 190px;
+    }
+
+    .card-content {
+        padding: 22px;
+    }
+
+    .detail-header {
+        flex-direction: column;
+        gap: 24px;
+        padding: 34px 0;
+    }
+
+    .detail-header > div {
+        width: 100%;
+        flex: none !important;
+    }
+
+    .detail-header h1 {
+        font-size: 2em;
+        line-height: 1.15;
+    }
+
+    .detail-header img {
+        height: auto;
+    }
+
+    .info-box {
+        padding: 16px;
+    }
+
+    .payment-card {
+        width: 92%;
+        max-width: 500px;
+        margin: 26px auto !important;
+        padding: 24px 18px !important;
+        border-radius: 16px;
+    }
+
+    .payment-card .payment-card {
+        width: 100%;
+        margin: 0 auto !important;
+    }
+
+    .btn,
+    .btn-back,
+    .btn-whatsapp-preview {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .caja-promo {
+        flex-direction: column;
+        border-radius: 12px !important;
+    }
+
+    .caja-promo > div {
+        width: 100%;
+        flex: none !important;
+    }
+
+    .caja-promo img {
+        height: auto !important;
+        min-height: 200px !important;
+        max-height: 260px;
+    }
+
+    .caja-promo > div:last-child {
+        padding: 24px !important;
+        align-items: stretch !important;
+    }
+
+    .caja-promo a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .contenedor-tienda {
+        margin: 24px auto !important;
+        padding: 16px !important;
+    }
+
+    .grid-productos {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .modal-contenido,
+    .modal-content-wrapper {
+        width: calc(100% - 32px) !important;
+        max-width: 420px;
+        padding: 22px !important;
+        max-height: 86vh;
+    }
+
+    #preview-img {
+        max-height: 180px;
+    }
+
+    footer {
+        padding: 38px 0 18px 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+    }
+
+    .footer-info,
+    .footer-map,
+    .footer-content > div[style*="margin: 0 50px"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: none !important;
+        margin: 0 !important;
+    }
+
+    .footer-info {
+        text-align: center;
+    }
+
+    .footer-info .btn {
+        display: block !important;
+        width: 100%;
+        max-width: 280px;
+        margin: 12px auto 0 auto !important;
+    }
+
+    .footer-content > div[style*="margin: 0 50px"] > div:last-child {
+        flex-wrap: wrap;
+        justify-content: center !important;
+    }
+
+    .footer-map {
+        border-radius: 12px;
+    }
+
+    .footer-map iframe {
+        display: block;
+        height: 220px;
+    }
+}
+
+@media (max-width: 420px) {
+    .container {
+        width: 94%;
+    }
+
+    nav.container {
+        padding: 12px 3% !important;
+    }
+
+    #weather-widget {
+        font-size: 0.88em !important;
+    }
+
+    .hero h1,
+    header h1 {
+        font-size: 1.85em !important;
+    }
+
+    .service-card img {
+        height: 170px;
+    }
+
+    .card-content,
+    .caja-promo > div:last-child {
+        padding: 20px !important;
+    }
+
+    .btn,
+    .btn-back {
+        width: 100%;
+    }
+}
